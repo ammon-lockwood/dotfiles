@@ -11,4 +11,4 @@ fi
 
 alias nav="cd ~/nav"
 alias dotfiles="cd ~/.dotfiles"
-alias notes="code ~/nav/notes/."
+alias notes="code ~/nav/nav-vault/."
