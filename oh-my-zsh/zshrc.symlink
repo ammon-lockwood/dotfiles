@@ -5,8 +5,16 @@ export ZSH="/Users/$USER/.oh-my-zsh"
 ZSH_DISABLE_COMPFIX=true
 
 # See https://github.com/robbyrussell/oh-my-zsh/wiki/Themes
-ZSH_THEME="agnoster"
+ZSH_THEME="dracula"
 DEFAULT_USER=`whoami`
+
+# Dracula prompt layout, matched to agnoster: user@host context, full
+# working directory (no trim), and git branch with clean/dirty status.
+# Like agnoster, the host name only appears over SSH or as root.
+DRACULA_DISPLAY_CONTEXT=1
+DRACULA_DISPLAY_FULL_CWD=1
+DRACULA_DIR_TRIM=0
+DRACULA_DISPLAY_GIT=1
 
 source $ZSH/oh-my-zsh.sh
 
@@ -22,6 +30,12 @@ fuck() {
   eval "$(thefuck --alias)"
   fuck "$@"
 }
+
+# Dracula colors for zsh-syntax-highlighting; must load before zgen
+# sources the plugin (see ~/.dotfiles/dracula)
+if [ -f "$HOME/dracula/zsh-syntax-highlighting/zsh-syntax-highlighting.sh" ]; then
+  source "$HOME/dracula/zsh-syntax-highlighting/zsh-syntax-highlighting.sh"
+fi
 
 # load zgen
 source "${HOME}/.zgen/zgen.zsh"

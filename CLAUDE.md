@@ -38,6 +38,7 @@ To add support for a new tool, create a new directory with the appropriate files
 - **`macos/path.sh`** — Primary PATH configuration (Android, Flutter, FVM, local bins)
 - **`macos/set-defaults.sh`** — macOS system preference defaults
 - **`Brewfile`** — All Homebrew formulae and casks
+- **`dracula/`** — Dracula theme bootstrap (clones into `~/dracula`, links zsh theme); manual per-app steps in `dracula/README.md`
 - **`bin/dot`** — Runs `set-defaults`, `brew install`, `brew update`, `brew bundle`
 
 ## Local Overrides

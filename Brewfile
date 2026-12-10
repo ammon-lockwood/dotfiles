@@ -1,5 +1,10 @@
 cask_args appdir: '/Applications'
 
+# Dracula themes (https://draculatheme.com). Available casks include
+# dracula-terminal, dracula-wallpaper, dracula-alfred, dracula-xcode, ...
+# See https://github.com/dracula/homebrew-install
+tap "dracula/install"
+
 cask 'font-droid-sans-mono-for-powerline'
 
 brew 'coreutils'

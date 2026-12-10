@@ -40,6 +40,7 @@ To add support for a new tool, create a directory with the appropriate files —
 - **`macos/path.sh`** — Primary PATH configuration
 - **`macos/set-defaults.sh`** — macOS system preferences
 - **`Brewfile`** — Homebrew formulae and casks
+- **`dracula/`** — Dracula theme bootstrap: clones theme repos into `~/dracula` and links the zsh theme; `dracula/README.md` has the manual per-app steps
 
 ## Local Overrides
 
