@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Repo Is
 
-Personal dotfiles for macOS, organized modularly by tool/category. Based on Zach Holman's and Ryan Bates' dotfiles patterns.
+Personal dotfiles for macOS and Ubuntu Linux, organized modularly by tool/category. On Linux, `setup.sh` installs zsh and Homebrew prerequisites via apt, then uses Linuxbrew (`/home/linuxbrew/.linuxbrew`) for the Brewfile; macOS-only Brewfile entries are wrapped in `if OS.mac?`. Based on Zach Holman's and Ryan Bates' dotfiles patterns.
 
 ## Setup and Installation
 

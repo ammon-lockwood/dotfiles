@@ -23,9 +23,11 @@ fail () {
 
 # Install oh my zsh
 info '> Start Oh My ZSH'
+ZSH="${ZSH:-$HOME/.oh-my-zsh}"
 if [ ! -e "$ZSH" ]; then
     info '> Oh My ZSH not found; installing...'
-    sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+    # Don't let the installer replace our symlinked .zshrc, chsh, or drop into zsh
+    RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 else
     success "> Oh My ZSH already installed: $ZSH"
 fi

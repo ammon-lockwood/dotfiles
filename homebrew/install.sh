@@ -6,10 +6,12 @@
 # using Homebrew.
 
 # Check for Homebrew
-if test ! $(which brew)
+. "$(dirname "$0")/path.sh"
+
+if ! command -v brew >/dev/null 2>&1
 then
   echo "  Installing Homebrew for you."
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 
 exit 0

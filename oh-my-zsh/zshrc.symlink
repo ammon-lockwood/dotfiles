@@ -1,5 +1,5 @@
 # Path to your oh-my-zsh installation.
-export ZSH="/Users/$USER/.oh-my-zsh"
+export ZSH="$HOME/.oh-my-zsh"
 
 # Disable the completion check on insecure system folders
 ZSH_DISABLE_COMPFIX=true
@@ -94,6 +94,10 @@ node() { nvm use default > /dev/null; unset -f node; node "$@"; }
 npm() { nvm use default > /dev/null; unset -f npm; npm "$@"; }
 npx() { nvm use default > /dev/null; unset -f npx; npx "$@"; }
 
+# Java JDK for M1 and Flamingo android studio
+if [[ "$OSTYPE" == darwin* ]]; then
+  export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+fi
 
 ### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
 export PATH="/Users/alockwood/.rd/bin:$PATH"
@@ -108,15 +112,32 @@ export GO111MODULE=on
 export GOPRIVATE=github.com/nav-inc/*,*.nav.com
 
 # pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
+if [[ "$OSTYPE" == darwin* ]]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+else
+  export PNPM_HOME="$HOME/.local/share/pnpm"
+fi
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
 
-# linkerd support
-export PATH=$HOME/.linkerd2/bin:$PATH
+# FVM
+export PATH="$HOME/.fvm_flutter/bin:$PATH"
+
+# NAV AWS GITHUB - call nav-aws-login manually when needed
+export ECR_REGISTRY=409423256080.dkr.ecr.us-west-2.amazonaws.com
+nav-aws-login() {
+  if ! PAGER='' aws sts get-caller-identity --profile ALOCKWOOD_PROFILE > /dev/null 2>&1; then
+    aws sso login --profile ALOCKWOOD_PROFILE
+  fi
+  eval $(aws configure export-credentials --profile ALOCKWOOD_PROFILE --format env)
+  aws ecr get-login-password --profile ALOCKWOOD_PROFILE | docker login --username AWS --password-stdin $ECR_REGISTRY
+}
+
+# nav typescript
+(( $+commands[gh] )) && export GITHUB_CREDENTIALS=$(gh auth token 2>/dev/null)
 
 export PATH="$HOME/.local/bin:$PATH"
 

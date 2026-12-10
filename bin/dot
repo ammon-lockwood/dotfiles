@@ -41,10 +41,15 @@ done
 export DOTFILES=$HOME/.dotfiles
 
 # Set macOS defaults
-$DOTFILES/macos/set-defaults.sh
+if [ "$(uname -s)" = "Darwin" ]; then
+	$DOTFILES/macos/set-defaults.sh
+fi
 
 # Install homebrew
 $DOTFILES/homebrew/install.sh 2>&1
+
+# Make sure brew is on PATH for the rest of this script (fresh installs)
+. $DOTFILES/homebrew/path.sh
 
 # Upgrade homebrew
 echo "› brew update"
