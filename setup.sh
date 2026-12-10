@@ -125,31 +125,60 @@ generate_ssh_key () {
     open 'https://github.com/account/ssh'
 }
 
+OS="$(uname -s)"
+
+# Install the base packages Linux needs before Homebrew and zsh can work
+install_linux_prereqs () {
+  if command -v apt-get >/dev/null 2>&1
+  then
+    info "installing apt packages (zsh, build tools, Homebrew prerequisites)"
+    sudo apt-get update
+    sudo apt-get install -y zsh build-essential procps curl file git
+    success "apt packages installed"
+  else
+    fail "unsupported Linux distribution (apt-get not found)"
+  fi
+}
+
 # Change default shell to zsh
 set_default_shell () {
+  local zsh_path
+  zsh_path="$(command -v zsh)" || fail "zsh is not installed"
+
   if [[ "$SHELL" != *zsh ]]; then
-    info "Making zsh the default shell"
-    chsh -s $(which zsh)
+    info "Making zsh ($zsh_path) the default shell"
+    grep -qx "$zsh_path" /etc/shells || echo "$zsh_path" | sudo tee -a /etc/shells >/dev/null
+    if [ "$OS" == "Linux" ]; then
+      sudo chsh -s "$zsh_path" "$USER"
+    else
+      chsh -s "$zsh_path"
+    fi
+    success "default shell set to $zsh_path (log out and back in to take effect)"
   fi
 }
 
 # Start the Setup
+if [ "$OS" == "Linux" ]
+then
+  # Prime sudo once so later steps (apt, Homebrew, chsh) don't stall
+  sudo -v
+  install_linux_prereqs
+fi
+
 add_symlinks
 # generate_ssh_key
 set_default_shell
 # Add /bin to $PATH
 export PATH=$PATH:~/.dotfiles/bin
 
-# If we're on a Mac, let's install and setup homebrew.
-if [ "$(uname -s)" == "Darwin" ]
+# Install Homebrew, Brewfile packages, oh-my-zsh and zgen
+info "installing dependencies"
+set -o pipefail
+if bash bin/dot | while read -r data; do info "$data"; done
 then
-  info "installing dependencies"
-  if source bin/dot | while read -r data; do info "$data"; done
-  then
-    success "dependencies installed"
-  else
-    fail "error installing dependencies"
-  fi
+  success "dependencies installed"
+else
+  fail "error installing dependencies"
 fi
 
 echo ''

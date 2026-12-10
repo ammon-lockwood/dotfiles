@@ -1,6 +1,10 @@
-cask_args appdir: '/Applications'
+if OS.mac?
+  cask_args appdir: '/Applications'
 
-cask 'font-droid-sans-mono-for-powerline'
+  cask 'font-droid-sans-mono-for-powerline'
+
+  brew 'coreutils'
+end
 
 brew 'coreutils'
 brew 'direnv'

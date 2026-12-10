@@ -11,7 +11,11 @@ export MANPATH="/usr/local/man:/usr/local/mysql/man:/usr/local/git/man:$MANPATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 # Android SDK
-export ANDROID_HOME="$HOME/Library/Android/sdk"
+if [[ "$OSTYPE" == darwin* ]]; then
+  export ANDROID_HOME="$HOME/Library/Android/sdk"
+else
+  export ANDROID_HOME="$HOME/Android/Sdk"
+fi
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/tools:$PATH"
 
 # Rancher Desktop
